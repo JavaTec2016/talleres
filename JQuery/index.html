@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>jquery</title>
+</head>
+<body>
+    <div style="padding: 0 30%">
+        <h1>Ejemplo 1</h1>
+        <p id="texto1">Texto ejemplo</p>
+        <button id="btnMostrar" onclick="mostrar();">Mostrar</button>
+        <button id="btnOcultar" onclick="ocultar();">Ocultar</button>
+        <hr>
+        <h1>Ejemplo 2</h1>
+        <p id="texto2">Texto ejemplo</p>
+        <button id="btnCambiar" onclick="">Cambiar</button>
+        <hr>
+        <h1>Ejemplo 3</h1>
+        <input type="text" name="testo" id="testo">
+        <hr>
+        <h1>Ejemplo 4</h1>
+        <input type="text" name="txtLista" id="txtLista">
+        <button id="btnLista">Agregar</button>
+        <ul id="lista"></ul>
+    </div>
+
+    <script>
+        ///Ejemplo 1
+        function mostrar(){
+            $("#texto1").show();
+        }
+        function ocultar(){
+            $("#texto1").hide();
+        }
+
+        ///Ejemplo 2
+        function cambiar(){
+            $("#texto2").html("Texto verdadero").css({"color":"red","background-color":"black"});
+            
+        }
+
+        //Ejemplo 3
+        $("#testo").on("keypress", (event)=>{
+            alert(event.which + " , " + event.key);
+        })
+        ///igual al evento
+        $("#btnCambiar").on("click", (ev)=>{
+            $("#texto2").html("Texto verdadero").css({"color":"red","background-color":"black"});
+        })
+
+        //Ejemplo 4
+        $("#btnLista").on("click", function(){
+            let testo = $("#txtLista").val();
+            
+            let item = $("<li>").html(testo).append("<button class='btnEliminar'>Eliminar</button>");
+
+            $("#lista").append(item);
+        })
+
+        $("#lista").on("click",".btnEliminar", function(){
+            $(this).parent().remove();
+        })
+    </script>
+</body>
+</html>
