@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Document</title>
+</head>
+<body>
+    <h3>Gestionar un evento simple</h3>
+    <form id="mi-formulario">
+        <label for="nombre">Nombre</label>
+        <input type="text" name="nombre" id="nombre" required>
+        <br><br>
+        <label for="apellidos">Apellidos</label>
+        <input type="text" name="apellidos" id="apellidos" required>
+        <br><br>
+        <button id="miBoton" style="background-color: blue; color: white;">Registrar</button>
+    </form>
+    <hr>
+
+    <h3>2. Atributo target con el valor _blank</h3>
+    <a href="#"> Solicitar beca de trabajo</a>
+    <br>
+    <a href="#"> Solicitar beca universitaria</a>
+    <br>
+    <a href="#"> Solicitar beca de prepa</a>
+
+    <!-- ESCRIP -->
+
+    <script src="https://cdn.jsdelivr.net/npm/umbrellajs"></script> 
+    <script>
+        u('#miBoton').on('click', function(){
+            alert('se presiono el boton azulito');
+        });
+
+        u('a').each(function(node, i){
+            u(node).attr({target: '_blank'});
+        });
+    </script>
+</body>
+</html>
